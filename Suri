@@ -1,0 +1,87 @@
+EXPERIMENT – 2.1
+FEW-SHOT VS. ZERO-SHOT COMPARISON
+
+Aim:
+To compare zero-shot and few-shot prompting using sentiment classification and evaluate their accuracy and consistency.
+
+Step 1: Install Libraries and Load Model
+
+!pip install -q transformers accelerate
+
+from transformers import pipeline
+
+generator = pipeline(
+    "text-generation",
+    model="HuggingFaceTB/SmolLM2-360M",
+    device_map="auto"
+)
+
+print("Model loaded successfully!")
+
+
+Step 2: Zero-Shot Prompting
+
+zero_shot_prompt = """
+Classify the sentiment as Positive, Negative, or Neutral.
+Text: "The movie was excellent and I really enjoyed watching it."
+Answer with only one label.
+"""
+
+zero_result = generator(
+    zero_shot_prompt,
+    max_new_tokens=10,
+    do_sample=False
+)
+
+print(zero_result[0]["generated_text"])
+
+
+Step 3: Few-Shot Prompting
+
+few_shot_prompt = """
+Classify the sentiment as Positive, Negative, or Neutral.
+
+Examples:
+Text: "I loved this product."
+Sentiment: Positive
+
+Text: "The service was terrible."
+Sentiment: Negative
+
+Text: "The package arrived yesterday."
+Sentiment: Neutral
+
+Now classify:
+Text: "The movie was excellent and I really enjoyed watching it."
+Sentiment:
+"""
+
+few_result = generator(
+    few_shot_prompt,
+    max_new_tokens=10,
+    do_sample=False
+)
+
+print(few_result[0]["generated_text"])
+
+
+Step 4: Compare Results
+
+Zero-Shot Prompting:
+No examples are provided. The model performs the task using only instructions.
+
+Advantages:
+- Simple prompt
+- Less prompt design
+- Useful for basic tasks
+
+Few-Shot Prompting:
+Examples are provided to guide the model.
+
+Advantages:
+- Improves consistency
+- Shows the expected format
+- Helps follow the examples
+
+Result:
+Zero-shot and few-shot prompting were tested using sentiment classification. Both methods were compared for accuracy, consistency, and format adherence. Few-shot prompting provides examples that guide the model toward the expected output.
