@@ -1,0 +1,18 @@
+import os
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_openai import ChatOpenAI
+from langchain_core.output_parsers import StrOutputParser
+
+os.environ["OPENAI_API_KEY"] = "your-api-key-here"
+
+model = ChatOpenAI(model="gpt-4o-mini")
+
+prompt = ChatPromptTemplate.from_template(
+    "Solve this problem step by step:\n{problem}"
+)
+
+chain = prompt | model | StrOutputParser()
+
+question = "A shop has 20 pens. 8 are sold, and 15 new pens arrive. How many pens are there now?"
+result = chain.invoke({"problem": question})
+print(result)
